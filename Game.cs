@@ -27,6 +27,7 @@ public sealed class Game
     public bool Play()
     {
         GameSettings s = _settingsProvider.Load();
+        ShowSettings(s);
         int secret = _secretProvider.GetSecret(s.Low, s.High);
 
         for (int attempt = 1; attempt <= s.MaxAttempts; attempt++)
@@ -44,5 +45,12 @@ public sealed class Game
 
         _writer.Show($"Попытки кончились. Загаданное число: {secret}");
         return false;
+    }
+
+    private void ShowSettings(GameSettings settings)
+    {
+        _writer.Show("=== Игра: Угадай число ===");
+        _writer.Show($"Диапазон: {settings.Low}-{settings.High}");
+        _writer.Show($"Количество попыток: {settings.MaxAttempts}");
     }
 }

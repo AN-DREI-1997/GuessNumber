@@ -3,7 +3,7 @@ using GuessNumber.Configuration;
 using GuessNumber.Domain;
 using GuessNumber.IO;
 
-var settings = new AppSettingsProvider(new GameSettings(Low: 1, High: 100, MaxAttempts: 7));
+var settings = new AppSettingsProvider(new GameSettings(Low: 1, High: 50, MaxAttempts: 5));
 var console = new ConsoleIO();
 
 var game = new Game(

@@ -1,5 +1,4 @@
-﻿// tests/GuessNumber.Tests/GameTests.cs
-using GuessNumber.Configuration;
+﻿using GuessNumber.Configuration;
 using GuessNumber.Domain;
 using GuessNumber.IO;
 using Xunit;
@@ -34,7 +33,7 @@ public class GameTests
         bool won = game.Play();
 
         Assert.True(won);
-        Assert.Equal("Угадали за 3 попыток!", writer.Messages[^1]);
+        Assert.Equal("Угадали за 3 попытки!", writer.Messages[^1]);
     }
 
     [Fact]
@@ -66,6 +65,7 @@ public class GameTests
             new AppSettingsProvider(new GameSettings(1, 100, 7)));
 
         Assert.True(game.Play());
-        Assert.Contains("горячо", writer.Messages[0]);
+        Assert.Contains(writer.Messages, message => message.Contains("горячо"));
+        Assert.Contains("=== Игра: Угадай число ===", writer.Messages[0]);
     }
 }

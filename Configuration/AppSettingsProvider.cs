@@ -4,7 +4,7 @@ using System.Text;
 
 namespace GuessNumber.Configuration
 {
-    // Configuration/AppSettingsProvider.cs — читает из конфига/переменных
+    // ..../AppSettingsProvider.cs — читает из конфига/переменных
     public sealed class AppSettingsProvider : ISettingsProvider
     {
         private readonly GameSettings _settings;
